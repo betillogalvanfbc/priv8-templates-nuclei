@@ -1,0 +1,24 @@
+id: genexus-developer-menu
+
+info:
+  name: GeneXus Developer Menu Detection
+  author: betillogalvan_
+  severity: info
+  description: Detecta si el Developer Menu de GeneXus está habilitado.
+  tags: genexus,exposure,misconfig
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/developermenu.html"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "<title>GeneXus Developer Menu</title>"
+
+      - type: status
+        status:
+          - 200
